@@ -12,9 +12,15 @@ const brand = siteConfig.brandShort;
 export const pageMeta: Record<string, PageMeta> = {
   "/": {
     path: "/",
+    title: `Short Term Rentals in Whitby | Book Direct with ${brand}`,
+    description:
+      "Book direct for short term stays in downtown Whitby. Private studio, 2 bedroom suite, 3 bedroom main floor, or whole home for 12. Near Whitby GO and the 401.",
+  },
+  "/property-management": {
+    path: "/property-management",
     title: "Property Management in Durham Region | 9th Star",
     description:
-      "Durham and GTA property management for landlords in Pickering, Ajax, Whitby, Oshawa, Clarington, and nearby. Call (416) 834-3587.",
+      "Short-term and long-term property management for landlords in Pickering, Ajax, Whitby, Oshawa, Clarington, and nearby. Call (416) 834-3587.",
   },
   "/property-management-durham": {
     path: "/property-management-durham",

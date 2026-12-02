@@ -1,11 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
-import { siteConfig, heroImage } from "@/lib/site";
+import { heroImage } from "@/lib/site";
 import { BrandName } from "@/components/brand-name";
 
+function introCopyForPath(pathname: string | null) {
+  const normalized = (pathname ?? "/").replace(/\/$/, "") || "/";
+  if (normalized === "/" || normalized.startsWith("/short-term-stays")) {
+    return {
+      isStays: true,
+      tagline: "Short Term Rentals · Direct Booking",
+    };
+  }
+  return {
+    isStays: false,
+    tagline: "Short-term and long-term property management across Durham Region.",
+  };
+}
+
 export function IntroSequence({ onComplete }: { onComplete: () => void }) {
+  const pathname = usePathname();
+  const introCopy = introCopyForPath(pathname);
   const overlayRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -140,10 +157,19 @@ export function IntroSequence({ onComplete }: { onComplete: () => void }) {
           style={{ transform: "scaleX(0)" }}
         />
         <p ref={nameRef} className="font-display text-center text-4xl text-white sm:text-5xl md:text-6xl">
-          <BrandName />
+          {introCopy.isStays ? (
+            <span className="inline-flex items-baseline">
+              <span>
+                9<span className="relative -top-[0.35em] text-[0.58em] font-semibold leading-none">TH</span>
+              </span>
+              <span className="ml-[0.35em]">Star Properties</span>
+            </span>
+          ) : (
+            <BrandName />
+          )}
         </p>
         <p ref={taglineRef} className="mt-4 max-w-md text-center text-sm text-white/80 sm:text-base">
-          {siteConfig.tagline}
+          {introCopy.tagline}
         </p>
 
         <div className="absolute bottom-10 left-1/2 w-full max-w-xs -translate-x-1/2 px-6 sm:bottom-14">

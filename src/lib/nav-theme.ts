@@ -32,7 +32,7 @@ export function syncNavTheme(): "dark" | "light" {
   return "light";
 }
 
-export const darkHeroPaths = new Set(["/", "/residents", "/properties", "/contact", "/request"]);
+export const darkHeroPaths = new Set(["/property-management", "/residents", "/properties", "/contact", "/request"]);
 
 export function navThemeForPath(pathname: string): "dark" | "light" {
   const normalized = pathname.replace(/\/$/, "") || "/";

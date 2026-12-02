@@ -215,3 +215,97 @@ export const stayGettingAround = [
   "Durham Region Transit stops on Consumers Dr and Brock St S",
   "Uber and Lyft pick up in 5 to 10 min",
 ];
+
+export type StayCopy = {
+  h1: string;
+  seoTitle: string;
+  seoDescription: string;
+  sleeps: string;
+  bedrooms: string;
+  bathrooms: string;
+  best: string;
+};
+
+export const stayCopy: Record<string, StayCopy> = {
+  "3-bedroom-main": {
+    h1: "3 bedroom main floor in downtown Whitby",
+    seoTitle: "3 Bedroom Rental in Whitby | Book Direct with 9th Star",
+    seoDescription:
+      "3 bedroom main floor in downtown Whitby, sleeps 6, with a private deck and backyard. Book direct with 9th Star. Prices include all fees.",
+    sleeps: "6",
+    bedrooms: "3",
+    bathrooms: "1.5",
+    best: "Families and groups of up to 6 who want their own front door and a full kitchen.",
+  },
+  "2-bedroom": {
+    h1: "2 bedroom suite in downtown Whitby",
+    seoTitle: "2 Bedroom Suite in Whitby | Book Direct with 9th Star",
+    seoDescription:
+      "2 bedroom lower suite in downtown Whitby, sleeps 4, with a full kitchen and its own keypad door. Book direct with 9th Star. Fees included.",
+    sleeps: "4",
+    bedrooms: "2",
+    bathrooms: "1",
+    best: "Couples, small families, and work trips for up to 4 who want a full kitchen.",
+  },
+  studio: {
+    h1: "Private studio in downtown Whitby",
+    seoTitle: "Studio Rental in Whitby | Book Direct with 9th Star",
+    seoDescription:
+      "Private queen studio in downtown Whitby, sleeps 2, with its own bathroom and kitchenette. Walk to Whitby GO. Book direct, fees included.",
+    sleeps: "2",
+    bedrooms: "Studio",
+    bathrooms: "1",
+    best: "Solo travelers and couples near Whitby GO who want a private bathroom and kitchenette.",
+  },
+  "whole-home": {
+    h1: "Whole home for up to 12 in downtown Whitby",
+    seoTitle: "Whole Home for 12 in Whitby | Book Direct with 9th Star",
+    seoDescription:
+      "Whole home in downtown Whitby for up to 12 guests. 3 private suites, 6 bedrooms, 2 kitchens and a kitchenette. Book direct, fees included.",
+    sleeps: "12",
+    bedrooms: "6",
+    bathrooms: "3.5",
+    best: "Families, wedding parties, and groups who want everyone under one roof.",
+  },
+};
+
+export const stayFaqs = [
+  {
+    question: "Can I book a short term stay in Whitby directly?",
+    answer:
+      "Yes. Pick a stay on this page, choose your dates on its calendar, and book on this site with 9th Star Property Management.",
+  },
+  {
+    question: "Are all fees included?",
+    answer: "Yes. Prices include all fees, with no hidden fees.",
+  },
+  {
+    question: "What time is check-in and checkout?",
+    answer:
+      "Check-in is at 3 pm and checkout is at 11 am. Early check-in or late checkout is possible when the calendar allows, so just ask.",
+  },
+  {
+    question: "How do I get into the unit?",
+    answer:
+      "Self check-in with a smart lock or keypad door. Door codes are sent 3 days before check-in.",
+  },
+  {
+    question: "Is there parking?",
+    answer:
+      "Every stay includes parking. The whole home has driveway parking plus free street parking. The garage is not for guest use.",
+  },
+  {
+    question: "How close is Whitby GO?",
+    answer:
+      "Whitby GO is a walk from the house. Lakeshore East trains run about every 30 minutes.",
+  },
+  {
+    question: "Are pets allowed?",
+    answer: "No pets.",
+  },
+  {
+    question: "Do you also offer long-term rentals?",
+    answer:
+      "Yes. 9th Star Property Management also manages long-term rentals across Durham Region.",
+  },
+];

@@ -56,7 +56,7 @@ export const pageMeta: Record<string, PageMeta> = {
     path: "/short-term-stays",
     title: `Short Term Rentals in Whitby | Book Direct with ${brand}`,
     description:
-      "Private studio, 2 bed suite, 3 bed main floor, or the whole home for 12 in downtown Whitby. Near the 401 and Whitby GO. Book direct, all fees included.",
+      "Book direct for a short term stay in downtown Whitby. Studio, 2 bedroom suite, 3 bedroom main floor, or the whole home for 12. Near Whitby GO and the 401.",
   },
   "/get-a-quote": {
     path: "/get-a-quote",

@@ -1,0 +1,182 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BookingWidget } from "@/components/stays/booking-widget";
+import { StayGallery } from "@/components/stays/stay-gallery";
+import { AreaGroups, DetailList } from "@/components/stays/stay-sections";
+import { JsonLd } from "@/components/seo/json-ld";
+import { absoluteUrl, buildMetadata } from "@/lib/seo/meta";
+import { breadcrumbSchema } from "@/lib/seo/schema";
+import { siteConfig } from "@/lib/site";
+import {
+  hospitableSiteUuid,
+  shortTermStays,
+  stayBasics,
+  stayCopy,
+  stayRules,
+  type ShortTermStay,
+} from "@/lib/stays";
+import { getStayPhotos } from "@/lib/stays-photos";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return shortTermStays.map((stay) => ({ slug: stay.slug }));
+}
+
+function findStay(slug: string): ShortTermStay | undefined {
+  return shortTermStays.find((stay) => stay.slug === slug);
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const copy = stayCopy[slug];
+  if (!findStay(slug) || !copy) return {};
+  return buildMetadata(`/short-term-stays/${slug}`, {
+    title: copy.seoTitle,
+    description: copy.seoDescription,
+  });
+}
+
+function vacationRentalSchema(stay: ShortTermStay, copy: (typeof stayCopy)[string], image?: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VacationRental",
+    name: stay.name,
+    description: copy.seoDescription,
+    url: absoluteUrl(`/short-term-stays/${stay.slug}`),
+    image,
+    telephone: siteConfig.nap.phoneTel,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Whitby",
+      addressRegion: "ON",
+      addressCountry: "CA",
+    },
+    numberOfRooms: copy.bedrooms,
+    occupancy: { "@type": "QuantitativeValue", maxValue: Number(copy.sleeps) },
+    petsAllowed: false,
+    checkinTime: "15:00",
+    checkoutTime: "11:00",
+    provider: { "@type": "RealEstateAgent", name: siteConfig.name },
+  };
+}
+
+export default async function ShortTermStayPage({ params }: Props) {
+  const { slug } = await params;
+  const stay = findStay(slug);
+  const copy = stayCopy[slug];
+  if (!stay || !copy) notFound();
+
+  const photos = await getStayPhotos(stay.propertyId);
+  const others = shortTermStays.filter((other) => other.slug !== stay.slug);
+
+  return (
+    <div className="bg-paper px-5 pb-20 pt-28 sm:px-8 sm:pb-28 sm:pt-32 md:px-10" data-nav="light">
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: "Short term stays", path: "/short-term-stays" },
+            { name: stay.tabLabel, path: `/short-term-stays/${stay.slug}` },
+          ]),
+          vacationRentalSchema(stay, copy, photos[0]?.large),
+        ]}
+      />
+
+      <div className="mx-auto max-w-6xl">
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li>
+              <Link href="/short-term-stays" className="link-underline hover:text-ink">
+                Short term stays
+              </Link>
+            </li>
+            <li aria-hidden>/</li>
+            <li aria-current="page" className="text-ink">
+              {stay.tabLabel}
+            </li>
+          </ol>
+        </nav>
+
+        <p className="pill-label mb-4 inline-block">Short term stays · Whitby</p>
+        <h1 className="text-display-md mb-5 max-w-3xl">{copy.h1}</h1>
+        <p className="prose-dek mb-8 max-w-2xl text-muted">{stay.intro}</p>
+
+        <ul className="mb-10 flex flex-wrap gap-2" aria-label="Quick facts">
+          {stay.facts.map((fact) => (
+            <li key={fact} className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm">
+              {fact}
+            </li>
+          ))}
+        </ul>
+
+        <StayGallery photos={photos} video={stay.video} label={stay.name} />
+
+        <div className="mt-12 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
+          <section
+            id="book"
+            aria-labelledby="book-heading"
+            className="rounded-[1.25rem] border border-line bg-surface p-4 sm:p-6 lg:col-start-2 lg:row-start-1 lg:self-start"
+          >
+            <h2 id="book-heading" className="font-display text-2xl sm:text-3xl">
+              Choose your dates
+            </h2>
+            <p className="mb-5 mt-2 text-sm leading-relaxed text-muted">
+              You are booking directly with 9th Star Property Management. Prices include all fees. You won&apos;t be
+              charged until you confirm.
+            </p>
+            <BookingWidget key={stay.propertyId} siteUuid={hospitableSiteUuid} propertyId={stay.propertyId} />
+            <p className="mt-5 text-sm text-muted">
+              Questions before you book?{" "}
+              <a
+                href={`tel:${siteConfig.nap.phoneTel}`}
+                className="whitespace-nowrap font-medium text-ink underline underline-offset-4 hover:no-underline"
+              >
+                Call or text {siteConfig.nap.phoneDisplay}
+              </a>
+            </p>
+          </section>
+
+          <div className="space-y-12 lg:col-start-1 lg:row-start-1">
+            <DetailList title="The space" items={stay.space} />
+            <DetailList title="Good to know" items={stay.goodToKnow} />
+            <DetailList title="Your stay" items={stayBasics} />
+            <DetailList title="House rules" items={stayRules} />
+          </div>
+        </div>
+
+        <section className="mt-20 border-t border-line pt-12 sm:mt-24" aria-labelledby="area-heading">
+          <h2 id="area-heading" className="font-display mb-2 text-2xl sm:text-3xl">
+            The area
+          </h2>
+          <p className="prose-dek mb-10 max-w-2xl text-muted">
+            A quiet residential street in downtown Whitby, close to Brock Street, Whitby GO, and the 401.
+          </p>
+          <AreaGroups />
+        </section>
+
+        <section className="mt-20 border-t border-line pt-12 sm:mt-24" aria-labelledby="other-heading">
+          <h2 id="other-heading" className="font-display mb-6 text-2xl sm:text-3xl">
+            Other stays in this home
+          </h2>
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {others.map((other) => (
+              <li key={other.slug}>
+                <Link
+                  href={`/short-term-stays/${other.slug}`}
+                  className="block h-full rounded-[1rem] border border-line bg-surface p-5 transition-colors hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  <span className="block font-display text-xl leading-tight">{other.tabLabel}</span>
+                  <span className="mt-1.5 block text-sm text-muted">{other.details}</span>
+                  <span className="mt-4 block text-sm font-medium underline underline-offset-4">View and book</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  );
+}

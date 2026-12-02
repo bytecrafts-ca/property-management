@@ -58,7 +58,7 @@ function vacationRentalSchema(stay: ShortTermStay, copy: (typeof stayCopy)[strin
     numberOfRooms: copy.bedrooms,
     occupancy: { "@type": "QuantitativeValue", maxValue: Number(copy.sleeps) },
     petsAllowed: false,
-    checkinTime: "15:00",
+    checkinTime: "16:00",
     checkoutTime: "11:00",
     provider: { "@type": "RealEstateAgent", name: siteConfig.name },
   };

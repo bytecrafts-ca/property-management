@@ -150,7 +150,7 @@ export const shortTermStays: ShortTermStay[] = [
 
 export const stayBasics = [
   "Self check-in with a smart lock. Door codes are sent 3 days before check-in",
-  "Check-in 3 pm, checkout 11 am. Early check-in or late checkout when the calendar allows, just ask",
+  "Check-in 4 pm, checkout 11 am. Early check-in or late checkout when the calendar allows, just ask",
   "Your host lives nearby and replies within minutes",
   "No visits during your stay unless you ask or there is an emergency",
   "Hotel-weight linens and blackout curtains in every suite",
@@ -282,7 +282,7 @@ export const stayFaqs = [
   {
     question: "What time is check-in and checkout?",
     answer:
-      "Check-in is at 3 pm and checkout is at 11 am. Early check-in or late checkout is possible when the calendar allows, so just ask.",
+      "Check-in is at 4 pm and checkout is at 11 am. Early check-in or late checkout is possible when the calendar allows, so just ask.",
   },
   {
     question: "How do I get into the unit?",

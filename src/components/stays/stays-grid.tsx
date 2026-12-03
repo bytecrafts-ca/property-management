@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { withBasePath } from "@/lib/base-path";
 import { shortTermStays, stayCopy } from "@/lib/stays";
 import { cn } from "@/lib/utils";
 
@@ -17,16 +18,18 @@ const filters: { id: FilterId; label: string }[] = [
 
 const comingSoonSlots = [
   {
-    id: "coming-soon-whitby",
-    location: "Whitby, ON",
-    title: "New Whitby Stay",
-    specs: "Private short term stay opening soon",
+    id: "coming-soon-bowmanville",
+    location: "Bowmanville, ON · Near OPG Darlington",
+    title: "Bowmanville Stay",
+    specs: "Walk-out private stay minutes from OPG Darlington and Highway 401. Opening soon.",
+    image: withBasePath("/stays/coming-soon-bowmanville.jpg"),
   },
   {
     id: "coming-soon-durham",
     location: "Durham Region, ON",
     title: "New Durham Stay",
-    specs: "Private short term stay opening soon",
+    specs: "Private short term stay opening soon.",
+    image: null as string | null,
   },
 ];
 
@@ -117,8 +120,20 @@ export function StaysGrid({ pricesByProperty }: { pricesByProperty: Record<strin
                 href="/contact"
                 className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-dashed border-line bg-surface/70 transition-colors hover:border-ink/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               >
-                <div className="flex aspect-[16/10] w-full flex-col items-center justify-center bg-soft px-6 text-center">
-                  <span className="rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
+                <div className="relative flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden bg-soft px-6 text-center">
+                  {slot.image && (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- static coming-soon teaser photo */}
+                      <img
+                        src={slot.image}
+                        alt={slot.title}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full scale-105 object-cover blur-[3px] transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div aria-hidden className="absolute inset-0 bg-black/20" />
+                    </>
+                  )}
+                  <span className="relative z-10 rounded-full border border-line bg-surface/95 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink shadow-sm backdrop-blur-sm">
                     Coming soon
                   </span>
                 </div>

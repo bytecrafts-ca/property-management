@@ -25,11 +25,11 @@ const comingSoonSlots = [
     image: withBasePath("/stays/coming-soon-bowmanville.jpg"),
   },
   {
-    id: "coming-soon-durham",
-    location: "Durham Region, ON",
-    title: "New Durham Stay",
-    specs: "Private short term stay opening soon.",
-    image: null as string | null,
+    id: "coming-soon-thornhill",
+    location: "Thornhill, ON · High-Floor Condo",
+    title: "Thornhill Studio Condo",
+    specs: "High-floor studio condo with balcony skyline views and a modern kitchen. Opening soon.",
+    image: withBasePath("/stays/coming-soon-thornhill.jpg"),
   },
 ];
 

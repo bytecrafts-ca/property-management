@@ -124,8 +124,7 @@ export default async function ShortTermStayPage({ params }: Props) {
               Choose your dates
             </h2>
             <p className="mb-5 mt-2 text-sm leading-relaxed text-muted">
-              You are booking directly with 9th Star Property Management. Prices include all fees. You won&apos;t be
-              charged until you confirm.
+              Pick your dates and reserve online. All fees included. You won&apos;t be charged until you confirm.
             </p>
             <BookingWidget key={stay.propertyId} siteUuid={hospitableSiteUuid} propertyId={stay.propertyId} />
             <p className="mt-5 text-sm text-muted">

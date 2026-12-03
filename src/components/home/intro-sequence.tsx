@@ -11,7 +11,7 @@ function introCopyForPath(pathname: string | null) {
   if (normalized === "/" || normalized.startsWith("/short-term-stays")) {
     return {
       isStays: true,
-      tagline: "Short Term Rentals · Direct Booking",
+      tagline: "Short Term Stays · Whitby, ON",
     };
   }
   return {

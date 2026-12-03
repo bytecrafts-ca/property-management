@@ -12,9 +12,9 @@ const brand = siteConfig.brandShort;
 export const pageMeta: Record<string, PageMeta> = {
   "/": {
     path: "/",
-    title: `Short Term Rentals in Whitby | Book Direct with ${brand}`,
+    title: `Short Term Stays in Whitby | ${brand}`,
     description:
-      "Book direct for short term stays in downtown Whitby. Private studio, 2 bedroom suite, 3 bedroom main floor, or whole home for 12. Near Whitby GO and the 401.",
+      "Private short term stays in downtown Whitby. Studio, 2 bedroom suite, 3 bedroom main floor, or whole home for 12 near Whitby GO and the 401. Check dates and book online.",
   },
   "/property-management": {
     path: "/property-management",
@@ -60,9 +60,9 @@ export const pageMeta: Record<string, PageMeta> = {
   },
   "/short-term-stays": {
     path: "/short-term-stays",
-    title: `Short Term Rentals in Whitby | Book Direct with ${brand}`,
+    title: `Short Term Stays in Whitby | ${brand}`,
     description:
-      "Book direct for a short term stay in downtown Whitby. Studio, 2 bedroom suite, 3 bedroom main floor, or the whole home for 12. Near Whitby GO and the 401.",
+      "Private short term stays in downtown Whitby. Studio, 2 bedroom suite, 3 bedroom main floor, or whole home for 12 near Whitby GO and the 401. Check dates and book online.",
   },
   "/get-a-quote": {
     path: "/get-a-quote",

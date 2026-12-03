@@ -229,9 +229,9 @@ export type StayCopy = {
 export const stayCopy: Record<string, StayCopy> = {
   "3-bedroom-main": {
     h1: "3 bedroom main floor in downtown Whitby",
-    seoTitle: "3 Bedroom Rental in Whitby | Book Direct with 9th Star",
+    seoTitle: "3 Bedroom Stay in Whitby | 9th Star",
     seoDescription:
-      "3 bedroom main floor in downtown Whitby, sleeps 6, with a private deck and backyard. Book direct with 9th Star. Prices include all fees.",
+      "3 bedroom main floor in downtown Whitby, sleeps 6, with a private deck and backyard. Near Whitby GO and the 401. Check dates and book online.",
     sleeps: "6",
     bedrooms: "3",
     bathrooms: "1.5",
@@ -239,9 +239,9 @@ export const stayCopy: Record<string, StayCopy> = {
   },
   "2-bedroom": {
     h1: "2 bedroom suite in downtown Whitby",
-    seoTitle: "2 Bedroom Suite in Whitby | Book Direct with 9th Star",
+    seoTitle: "2 Bedroom Suite in Whitby | 9th Star",
     seoDescription:
-      "2 bedroom lower suite in downtown Whitby, sleeps 4, with a full kitchen and its own keypad door. Book direct with 9th Star. Fees included.",
+      "2 bedroom lower suite in downtown Whitby, sleeps 4, with a full kitchen and its own keypad door. Near Whitby GO and the 401. Check dates and book online.",
     sleeps: "4",
     bedrooms: "2",
     bathrooms: "1",
@@ -249,9 +249,9 @@ export const stayCopy: Record<string, StayCopy> = {
   },
   studio: {
     h1: "Private studio in downtown Whitby",
-    seoTitle: "Studio Rental in Whitby | Book Direct with 9th Star",
+    seoTitle: "Studio Stay in Whitby | 9th Star",
     seoDescription:
-      "Private queen studio in downtown Whitby, sleeps 2, with its own bathroom and kitchenette. Walk to Whitby GO. Book direct, fees included.",
+      "Private queen studio in downtown Whitby, sleeps 2, with its own bathroom and kitchenette. Walk to Whitby GO. Check dates and book online.",
     sleeps: "2",
     bedrooms: "Studio",
     bathrooms: "1",
@@ -259,9 +259,9 @@ export const stayCopy: Record<string, StayCopy> = {
   },
   "whole-home": {
     h1: "Whole home for up to 12 in downtown Whitby",
-    seoTitle: "Whole Home for 12 in Whitby | Book Direct with 9th Star",
+    seoTitle: "Whole Home for 12 in Whitby | 9th Star",
     seoDescription:
-      "Whole home in downtown Whitby for up to 12 guests. 3 private suites, 6 bedrooms, 2 kitchens and a kitchenette. Book direct, fees included.",
+      "Whole home in downtown Whitby for up to 12 guests. 3 private suites, 6 bedrooms, 2 kitchens and a kitchenette. Check dates and book online.",
     sleeps: "12",
     bedrooms: "6",
     bathrooms: "3.5",
@@ -271,9 +271,9 @@ export const stayCopy: Record<string, StayCopy> = {
 
 export const stayFaqs = [
   {
-    question: "Can I book a short term stay in Whitby directly?",
+    question: "How do I book a stay?",
     answer:
-      "Yes. Pick a stay on this page, choose your dates on its calendar, and book on this site with 9th Star Property Management.",
+      "Pick a stay on this page, choose your dates on the calendar, and reserve online. You will not be charged until you confirm.",
   },
   {
     question: "Are all fees included?",

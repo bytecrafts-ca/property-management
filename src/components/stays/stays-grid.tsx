@@ -9,24 +9,24 @@ type FilterId = "all" | "2" | "4" | "6" | "12";
 
 const filters: { id: FilterId; label: string }[] = [
   { id: "all", label: "All stays" },
-  { id: "2", label: "2 guests · Studio" },
-  { id: "4", label: "4 guests · 2 Bed" },
-  { id: "6", label: "6 guests · 3 Bed" },
-  { id: "12", label: "12 guests · Whole Home" },
+  { id: "2", label: "Studio · 2 guests" },
+  { id: "4", label: "2 Bed · 4 guests" },
+  { id: "6", label: "3 Bed · 6 guests" },
+  { id: "12", label: "Whole Home · 12 guests" },
 ];
 
 const comingSoonSlots = [
   {
     id: "coming-soon-whitby",
-    location: "Whitby, Ontario",
-    title: "New Whitby Short Term Stay",
-    specs: "Opening soon · Private suite",
+    location: "Whitby, ON",
+    title: "New Whitby Stay",
+    specs: "Private short term stay opening soon",
   },
   {
     id: "coming-soon-durham",
-    location: "Durham Region, Ontario",
-    title: "New Durham Short Term Stay",
-    specs: "Opening soon · Direct booking",
+    location: "Durham Region, ON",
+    title: "New Durham Stay",
+    specs: "Private short term stay opening soon",
   },
 ];
 
@@ -42,7 +42,7 @@ export function StaysGrid() {
 
   return (
     <section id="stays" aria-label="Available stays" className="scroll-mt-24">
-      <div className="mb-7 flex flex-wrap items-center gap-2">
+      <div className="mb-8 flex flex-wrap items-center gap-2.5">
         {filters.map((item) => {
           const active = filter === item.id;
           return (
@@ -64,40 +64,38 @@ export function StaysGrid() {
         })}
       </div>
 
-      <ul className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-8 md:grid-cols-2">
         {visibleStays.map((stay) => {
           const copy = stayCopy[stay.slug];
           return (
             <li key={stay.slug}>
               <Link
                 href={`/short-term-stays/${stay.slug}`}
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-surface transition-colors hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               >
-                <div className="relative overflow-hidden rounded-2xl bg-soft">
+                <div className="relative overflow-hidden bg-soft">
                   {stay.video && (
                     // eslint-disable-next-line @next/next/no-img-element -- static local poster for instant load
                     <img
                       src={stay.video.poster}
                       alt={stay.name}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   )}
-                  <span className="absolute left-3 top-3 rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm">
-                    Book direct · 0% Airbnb fee
+                  <span className="absolute left-4 top-4 rounded-full bg-surface/95 px-3.5 py-1.5 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm">
+                    Sleeps {copy.sleeps}
                   </span>
                 </div>
 
-                <div className="mt-3">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <p className="text-[15px] font-semibold text-ink">Whitby, Ontario</p>
-                    <span className="text-xs font-medium text-muted">Sleeps {copy.sleeps}</span>
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <p className="text-label text-muted">{stay.details}</p>
+                  <h2 className="mt-2 font-display text-3xl leading-tight text-ink">{stay.name}</h2>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{stay.intro}</p>
+                  <div className="mt-auto pt-6">
+                    <span className="inline-flex w-full items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-medium text-surface transition-colors group-hover:bg-ink/85 sm:w-auto">
+                      Check dates &amp; book
+                    </span>
                   </div>
-                  <h2 className="mt-0.5 text-[15px] text-ink/90">{stay.name}</h2>
-                  <p className="mt-0.5 text-sm text-muted">{stay.details}</p>
-                  <p className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline underline-offset-4 group-hover:opacity-75">
-                    Check dates &amp; book
-                    <span aria-hidden>→</span>
-                  </p>
                 </div>
               </Link>
             </li>
@@ -109,27 +107,23 @@ export function StaysGrid() {
             <li key={slot.id}>
               <Link
                 href="/contact"
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-dashed border-line bg-surface/70 transition-colors hover:border-ink/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               >
-                <div className="relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-line bg-soft px-6 text-center transition-colors group-hover:border-ink/30">
-                  <span className="rounded-full border border-line bg-surface px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-muted">
+                <div className="flex aspect-[16/10] w-full flex-col items-center justify-center bg-soft px-6 text-center">
+                  <span className="rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
                     Coming soon
                   </span>
-                  <p className="mt-3 max-w-[200px] text-xs leading-relaxed text-muted">
-                    New direct-booking stay opening soon
-                  </p>
                 </div>
 
-                <div className="mt-3">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <p className="text-[15px] font-semibold text-ink/75">{slot.location}</p>
-                    <span className="text-xs font-medium text-muted">Upcoming</span>
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <p className="text-label text-muted">{slot.location}</p>
+                  <h2 className="mt-2 font-display text-3xl leading-tight text-ink/80">{slot.title}</h2>
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{slot.specs}</p>
+                  <div className="mt-auto pt-6">
+                    <span className="inline-flex w-full items-center justify-center rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium text-ink transition-colors group-hover:bg-soft sm:w-auto">
+                      Ask about upcoming dates
+                    </span>
                   </div>
-                  <h2 className="mt-0.5 text-[15px] text-ink/75">{slot.title}</h2>
-                  <p className="mt-0.5 text-sm text-muted">{slot.specs}</p>
-                  <p className="mt-2.5 text-sm font-medium text-muted underline underline-offset-4 group-hover:text-ink">
-                    Ask about upcoming dates
-                  </p>
                 </div>
               </Link>
             </li>

@@ -6,10 +6,10 @@ import { siteConfig } from "@/lib/site";
 import { stayFaqs } from "@/lib/stays";
 
 const highlights = [
-  { label: "0% Airbnb fees", detail: "Book straight with the host" },
   { label: "4 pm self check-in", detail: "Smart lock code sent ahead" },
   { label: "Free parking", detail: "Driveway and street parking" },
   { label: "Walk to Whitby GO", detail: "2 min to Hwy 401" },
+  { label: "All fees included", detail: "No surprise add-ons" },
 ];
 
 export function StaysShowcase({ includeHashRedirect = false }: { includeHashRedirect?: boolean }) {
@@ -21,10 +21,11 @@ export function StaysShowcase({ includeHashRedirect = false }: { includeHashRedi
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex flex-col justify-between gap-4 border-b border-line pb-7 sm:flex-row sm:items-end">
           <div>
-            <p className="text-label text-muted mb-2">Whitby, Ontario · Direct Booking</p>
-            <h1 className="text-display-md">Book your stay in Whitby</h1>
+            <p className="text-label text-muted mb-2">Whitby, Ontario</p>
+            <h1 className="text-display-md">Stays in Whitby</h1>
             <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
-              Private suites and a whole home near Whitby GO and the 401. Book direct with no Airbnb service fees.
+              Private suites and a full home near Whitby GO and Highway 401. Pick your space, check dates, and book
+              online.
             </p>
           </div>
           <a
@@ -38,8 +39,8 @@ export function StaysShowcase({ includeHashRedirect = false }: { includeHashRedi
         <StaysGrid />
 
         <section
-          aria-label="Booking highlights"
-          className="mt-16 grid grid-cols-2 gap-4 border-y border-line py-8 sm:mt-20 lg:grid-cols-4"
+          aria-label="Stay highlights"
+          className="mt-16 grid grid-cols-2 gap-6 border-y border-line py-8 sm:mt-20 lg:grid-cols-4"
         >
           {highlights.map((item) => (
             <div key={item.label}>

@@ -16,7 +16,7 @@ import {
   stayRules,
   type ShortTermStay,
 } from "@/lib/stays";
-import { getStayPhotos, getStayStartingPrice } from "@/lib/stays-photos";
+import { getStayPhotos, getStayStartingPrice, getStayStartingPrices } from "@/lib/stays-photos";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,27 +32,41 @@ function findStay(slug: string): ShortTermStay | undefined {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const stay = findStay(slug);
   const copy = stayCopy[slug];
-  if (!findStay(slug) || !copy) return {};
-  return buildMetadata(`/short-term-stays/${slug}`, {
+  if (!stay || !copy) return {};
+  const meta = buildMetadata(`/short-term-stays/${slug}`, {
     title: copy.seoTitle,
     description: copy.seoDescription,
   });
+  const ogImage = stay.video?.poster ? absoluteUrl(stay.video.poster) : undefined;
+  return {
+    ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      ...(ogImage ? { images: [{ url: ogImage, alt: stay.name }] } : {}),
+    },
+    twitter: {
+      ...meta.twitter,
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
+  };
 }
 
 function vacationRentalSchema(
   stay: ShortTermStay,
   copy: (typeof stayCopy)[string],
-  image?: string,
+  images: string[],
   startingPrice?: number | null
 ) {
+  const bedroomCount = copy.bedrooms === "Studio" ? 1 : Number(copy.bedrooms);
   return {
     "@context": "https://schema.org",
     "@type": "VacationRental",
     name: stay.name,
     description: copy.seoDescription,
     url: absoluteUrl(`/short-term-stays/${stay.slug}`),
-    image,
+    image: images.length > 0 ? images : undefined,
     telephone: siteConfig.nap.phoneTel,
     address: {
       "@type": "PostalAddress",
@@ -60,13 +74,21 @@ function vacationRentalSchema(
       addressRegion: "ON",
       addressCountry: "CA",
     },
-    numberOfRooms: copy.bedrooms,
+    numberOfRooms: bedroomCount,
+    numberOfBedrooms: bedroomCount,
+    numberOfBathroomsTotal: Number(copy.bathrooms),
     occupancy: { "@type": "QuantitativeValue", maxValue: Number(copy.sleeps) },
+    amenityFeature: [
+      { "@type": "LocationFeatureSpecification", name: "Free Wi-Fi", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Free Parking", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Self Check-In", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Air Conditioning", value: true },
+    ],
     petsAllowed: false,
     checkinTime: "16:00",
     checkoutTime: "11:00",
     ...(typeof startingPrice === "number" ? { priceRange: `From $${startingPrice} CAD/night` } : {}),
-    provider: { "@type": "RealEstateAgent", name: siteConfig.name },
+    provider: { "@type": "Organization", name: siteConfig.name },
   };
 }
 
@@ -76,11 +98,13 @@ export default async function ShortTermStayPage({ params }: Props) {
   const copy = stayCopy[slug];
   if (!stay || !copy) notFound();
 
-  const [photos, startingPrice] = await Promise.all([
+  const others = shortTermStays.filter((other) => other.slug !== stay.slug);
+  const [photos, startingPrice, otherPrices] = await Promise.all([
     getStayPhotos(stay.propertyId),
     getStayStartingPrice(stay.propertyId),
+    getStayStartingPrices(others.map((o) => o.propertyId)),
   ]);
-  const others = shortTermStays.filter((other) => other.slug !== stay.slug);
+  const schemaImages = photos.slice(0, 5).map((p) => p.large);
 
   return (
     <div className="bg-paper px-5 pb-20 pt-28 sm:px-8 sm:pb-28 sm:pt-32 md:px-10" data-nav="light">
@@ -90,7 +114,7 @@ export default async function ShortTermStayPage({ params }: Props) {
             { name: "Stays", path: "/" },
             { name: stay.tabLabel, path: `/short-term-stays/${stay.slug}` },
           ]),
-          vacationRentalSchema(stay, copy, photos[0]?.large, startingPrice),
+          vacationRentalSchema(stay, copy, schemaImages, startingPrice),
         ]}
       />
 
@@ -184,21 +208,44 @@ export default async function ShortTermStayPage({ params }: Props) {
 
         <section className="mt-20 border-t border-line pt-12 sm:mt-24" aria-labelledby="other-heading">
           <h2 id="other-heading" className="font-display mb-6 text-2xl sm:text-3xl">
-            Other stays in this home
+            More stays in Whitby
           </h2>
-          <ul className="grid gap-4 sm:grid-cols-3">
-            {others.map((other) => (
-              <li key={other.slug}>
-                <Link
-                  href={`/short-term-stays/${other.slug}`}
-                  className="block h-full rounded-[1rem] border border-line bg-surface p-5 transition-colors hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                >
-                  <span className="block font-display text-xl leading-tight">{other.tabLabel}</span>
-                  <span className="mt-1.5 block text-sm text-muted">{other.details}</span>
-                  <span className="mt-4 block text-sm font-medium underline underline-offset-4">View and book</span>
-                </Link>
-              </li>
-            ))}
+          <ul className="grid gap-5 sm:grid-cols-3">
+            {others.map((other) => {
+              const otherPrice = otherPrices[other.propertyId];
+              return (
+                <li key={other.slug}>
+                  <Link
+                    href={`/short-term-stays/${other.slug}`}
+                    className="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-line bg-surface transition-colors hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  >
+                    {other.video && (
+                      <div className="overflow-hidden bg-soft">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- static poster */}
+                        <img
+                          src={other.video.poster}
+                          alt={other.name}
+                          loading="lazy"
+                          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-1 flex-col p-5">
+                      <span className="block font-display text-xl leading-tight">{other.name}</span>
+                      <span className="mt-1.5 block text-sm text-muted">{other.details}</span>
+                      <div className="mt-auto flex items-baseline justify-between gap-2 pt-4">
+                        {typeof otherPrice === "number" ? (
+                          <span className="text-sm font-semibold text-ink">From ${otherPrice} / night</span>
+                        ) : (
+                          <span />
+                        )}
+                        <span className="text-sm font-medium underline underline-offset-4">View</span>
+                      </div>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       </div>

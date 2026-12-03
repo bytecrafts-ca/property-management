@@ -33,27 +33,28 @@ export type ShortTermStay = {
 export const shortTermStays: ShortTermStay[] = [
   {
     slug: "3-bedroom-main",
-    tabLabel: "Main floor",
-    name: "Main floor, 3 bedrooms",
+    tabLabel: "3 Bedroom Home",
+    name: "3 Bedroom Whitby Home",
     details: "3 bed · 1.5 bath · sleeps 6",
-    intro: "The entire main floor of a downtown Whitby bungalow, with your own front door, private deck, and backyard.",
-    facts: ["Sleeps 6", "3 queen bedrooms", "1.5 baths", "Private deck", "Parking"],
+    intro:
+      "Bright 3-bedroom residence in downtown Whitby with a private front entrance, chef's kitchen, deck, and backyard.",
+    facts: ["Sleeps 6", "3 queen bedrooms", "1.5 baths", "Private deck", "Free parking"],
     space: [
       "3 bedrooms, queen bed in each",
       "Full bath with soaker tub, plus a powder room",
       "Chef's kitchen with a quartz island that seats 3",
       "Full-size stainless appliances and dishwasher",
       "Pans, knives, dishes, coffee maker, kettle, toaster",
-      "In-unit washer and dryer",
+      "Private washer and dryer",
       "Open living and dining with a 55\" smart TV",
       "Primary bedroom opens to a large private deck",
-      "Backyard is yours",
+      "Private backyard",
       "White oak floors, pot lights, slat feature wall",
       "Fast Wi-Fi, central air and heat",
     ],
     goodToKnow: [
-      "Your own front door with a smart lock",
-      "The 2 lower suites use a separate side entrance. No shared door, hallway, kitchen, or laundry",
+      "Private front door with a smart lock",
+      "Lower suites have a separate side entrance with no shared hallway, kitchen, or laundry",
       "3 steps up to the porch, then no stairs inside",
       "Quiet hours 10 pm to 8 am",
       "Garage and backyard shed are not for guest use",
@@ -63,11 +64,12 @@ export const shortTermStays: ShortTermStay[] = [
   },
   {
     slug: "2-bedroom",
-    tabLabel: "2 bedroom suite",
-    name: "2 bedroom suite",
+    tabLabel: "2 Bedroom Suite",
+    name: "2 Bedroom Whitby Suite",
     details: "2 bed · 1 bath · sleeps 4",
-    intro: "A private, self-contained lower-level suite with a full kitchen and your own keypad door.",
-    facts: ["Sleeps 4", "2 queen bedrooms", "1 bath", "Full kitchen", "Parking"],
+    intro:
+      "Private 2-bedroom suite in downtown Whitby with a full kitchen, living area, walk-in glass shower, and keypad entry.",
+    facts: ["Sleeps 4", "2 queen bedrooms", "1 bath", "Full kitchen", "Free parking"],
     space: [
       "2 bedrooms, queen bed in each",
       "Full kitchen: fridge, stove, oven, microwave",
@@ -78,12 +80,11 @@ export const shortTermStays: ShortTermStay[] = [
       "Fast Wi-Fi, central air and heat",
     ],
     goodToKnow: [
-      "Side door on the driveway side, then your own keypad door marked 2",
-      "Side entry is shared with the studio. The shared washer and dryer are there",
-      "No interior connection to the main floor",
-      "Lower level, one flight down. Standard windows for the level, well lit with pot lights",
-      "You may hear normal household sounds from upstairs during the day",
-      "No backyard. The deck belongs to the main floor",
+      "Private keypad door via the side entrance",
+      "Washer and dryer available in the shared laundry area",
+      "Lower-level suite, one flight down, well lit with pot lights",
+      "Normal household sounds from upstairs may be heard during the day",
+      "No backyard or deck access",
       "Quiet hours 10 pm to 8 am",
     ],
     propertyId: "2541372",
@@ -91,11 +92,12 @@ export const shortTermStays: ShortTermStay[] = [
   },
   {
     slug: "studio",
-    tabLabel: "Studio",
-    name: "Studio",
+    tabLabel: "Private Studio",
+    name: "Private Whitby Studio",
     details: "Queen bed · 1 bath · sleeps 2",
-    intro: "A private lower-level studio with its own bathroom, kitchenette, and keypad door.",
-    facts: ["Sleeps 2", "Queen bed", "1 bath", "Kitchenette", "Parking"],
+    intro:
+      "Modern queen studio in downtown Whitby with a private bathroom, kitchenette, smart TV, and keypad entry.",
+    facts: ["Sleeps 2", "Queen bed", "1 bath", "Kitchenette", "Free parking"],
     space: [
       "Queen bed",
       "Kitchenette: full-size fridge, microwave, toaster oven, coffee maker, kettle. No stove",
@@ -106,12 +108,11 @@ export const shortTermStays: ShortTermStay[] = [
       "Fast Wi-Fi, central air and heat",
     ],
     goodToKnow: [
-      "Side door on the driveway side, then your own keypad door marked 1",
-      "Side entry is shared with the 2 bedroom suite. The shared washer and dryer are there",
-      "No interior connection to the main floor",
-      "Lower level, one flight down. Standard windows for the level, well lit with pot lights",
-      "You may hear normal household sounds from upstairs during the day",
-      "No backyard. The deck belongs to the main floor",
+      "Private keypad door via the side entrance",
+      "Washer and dryer available in the shared laundry area",
+      "Lower-level suite, one flight down, well lit with pot lights",
+      "Normal household sounds from upstairs may be heard during the day",
+      "No backyard or deck access",
       "Quiet hours 9 pm to 8 am",
     ],
     propertyId: "2541374",
@@ -119,27 +120,27 @@ export const shortTermStays: ShortTermStay[] = [
   },
   {
     slug: "whole-home",
-    tabLabel: "Whole home",
-    name: "Whole home, 3 private suites",
+    tabLabel: "6 Bedroom Whole Home",
+    name: "6 Bedroom Whitby Home · Sleeps 12",
     details: "6 bed · 3.5 bath · sleeps 12",
     intro:
-      "All 3 suites under one roof for families and groups. Each suite has its own door, kitchen or kitchenette, and bathroom.",
-    facts: ["Sleeps 12", "6 queen bedrooms", "3.5 baths", "2 kitchens + kitchenette", "Deck and backyard"],
+      "Spacious 6-bedroom home in downtown Whitby for families and groups, with 3.5 baths, 2 full kitchens, a kitchenette, private deck, and backyard.",
+    facts: ["Sleeps 12", "6 queen bedrooms", "3.5 baths", "2 kitchens + kitchenette", "Deck & backyard"],
     space: [
       "6 bedrooms, queen bed in each",
       "3.5 bathrooms",
       "2 full kitchens plus a kitchenette",
       "2 laundry sets",
-      "Smart lock on every suite's door",
-      "Main floor (sleeps 6): 3 bedrooms, full bath and powder room, chef's kitchen, private deck",
-      "Lower 2 bedroom (sleeps 4): full kitchen, glass shower bath, living area with smart TV",
+      "Smart lock entry on every entrance",
+      "Upper level (sleeps 6): 3 bedrooms, full bath and powder room, chef's kitchen, private deck",
+      "Lower 2-bedroom suite (sleeps 4): full kitchen, glass shower bath, living area with smart TV",
       "Lower studio (sleeps 2): queen bed, kitchenette with no stove, glass shower bath",
-      "Large deck and backyard",
+      "Large deck and private backyard",
       "Driveway parking plus free street parking",
     ],
     goodToKnow: [
-      "Main floor has its own front door. The lower suites share a side entry, then a keypad door into each",
-      "Main floor is 3 steps up to the porch with no stairs inside. Lower suites are one flight down",
+      "Upper level uses the front entrance; lower levels use the side entrance with keypad doors",
+      "Upper level is 3 steps up to the porch with no stairs inside; lower levels are one flight down",
       "Quiet hours 9 pm to 8 am",
       "Garage and backyard shed are not for guest use",
     ],
@@ -228,27 +229,27 @@ export type StayCopy = {
 
 export const stayCopy: Record<string, StayCopy> = {
   "3-bedroom-main": {
-    h1: "3 bedroom main floor in downtown Whitby",
+    h1: "3 Bedroom Whitby Home",
     seoTitle: "3 Bedroom Stay in Whitby | 9th Star",
     seoDescription:
-      "3 bedroom main floor in downtown Whitby, sleeps 6, with a private deck and backyard. Near Whitby GO and the 401. Check dates and book online.",
+      "3 bedroom home in downtown Whitby, sleeps 6, with a private deck, backyard, and chef's kitchen. Near Whitby GO and the 401. Check dates and book online.",
     sleeps: "6",
     bedrooms: "3",
     bathrooms: "1.5",
-    best: "Families and groups of up to 6 who want their own front door and a full kitchen.",
+    best: "Families and groups of up to 6 who want a private entrance, full kitchen, deck, and backyard.",
   },
   "2-bedroom": {
-    h1: "2 bedroom suite in downtown Whitby",
+    h1: "2 Bedroom Whitby Suite",
     seoTitle: "2 Bedroom Suite in Whitby | 9th Star",
     seoDescription:
-      "2 bedroom lower suite in downtown Whitby, sleeps 4, with a full kitchen and its own keypad door. Near Whitby GO and the 401. Check dates and book online.",
+      "Private 2 bedroom suite in downtown Whitby, sleeps 4, with a full kitchen, living room, and keypad entry. Near Whitby GO and the 401. Book online.",
     sleeps: "4",
     bedrooms: "2",
     bathrooms: "1",
-    best: "Couples, small families, and work trips for up to 4 who want a full kitchen.",
+    best: "Couples, small families, and work trips for up to 4 with a full kitchen.",
   },
   studio: {
-    h1: "Private studio in downtown Whitby",
+    h1: "Private Whitby Studio",
     seoTitle: "Studio Stay in Whitby | 9th Star",
     seoDescription:
       "Private queen studio in downtown Whitby, sleeps 2, with its own bathroom and kitchenette. Walk to Whitby GO. Check dates and book online.",
@@ -258,14 +259,14 @@ export const stayCopy: Record<string, StayCopy> = {
     best: "Solo travelers and couples near Whitby GO who want a private bathroom and kitchenette.",
   },
   "whole-home": {
-    h1: "Whole home for up to 12 in downtown Whitby",
-    seoTitle: "Whole Home for 12 in Whitby | 9th Star",
+    h1: "6 Bedroom Whitby Home for Groups",
+    seoTitle: "6 Bedroom Home for 12 in Whitby | 9th Star",
     seoDescription:
-      "Whole home in downtown Whitby for up to 12 guests. 3 private suites, 6 bedrooms, 2 kitchens and a kitchenette. Check dates and book online.",
+      "Spacious 6 bedroom home in downtown Whitby for up to 12 guests. 3.5 baths, 2 full kitchens, kitchenette, deck, and backyard. Check dates and book online.",
     sleeps: "12",
     bedrooms: "6",
     bathrooms: "3.5",
-    best: "Families, wedding parties, and groups who want everyone under one roof.",
+    best: "Large families, wedding parties, and groups up to 12.",
   },
 };
 
@@ -285,14 +286,14 @@ export const stayFaqs = [
       "Check-in is at 4 pm and checkout is at 11 am. Early check-in or late checkout is possible when the calendar allows, so just ask.",
   },
   {
-    question: "How do I get into the unit?",
+    question: "How does check-in work?",
     answer:
-      "Self check-in with a smart lock or keypad door. Door codes are sent 3 days before check-in.",
+      "Self check-in with a smart lock or keypad door. Your door code is sent 3 days before check-in.",
   },
   {
-    question: "Is there parking?",
+    question: "Is parking included?",
     answer:
-      "Every stay includes parking. The whole home has driveway parking plus free street parking. The garage is not for guest use.",
+      "Yes. Free parking is included with every stay, with driveway and street parking available.",
   },
   {
     question: "How close is Whitby GO?",

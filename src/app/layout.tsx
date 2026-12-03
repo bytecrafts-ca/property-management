@@ -30,6 +30,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} lenis`}>
+      <head>
+        <link rel="preconnect" href="https://booking.hospitable.com" />
+        <link rel="preconnect" href="https://cdn.hsptb.com" />
+        <link rel="preconnect" href="https://api.hospitable.com" />
+        <link rel="preconnect" href="https://assets.hospitable.com" />
+      </head>
       <body className="font-[family-name:var(--font-inter)] antialiased">
         <a
           href="#main-content"

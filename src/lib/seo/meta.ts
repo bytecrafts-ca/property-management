@@ -14,7 +14,7 @@ export const pageMeta: Record<string, PageMeta> = {
     path: "/",
     title: `Short Term Stays in Whitby | ${brand}`,
     description:
-      "Private short term stays in downtown Whitby. Studio, 2 bedroom suite, 3 bedroom main floor, or whole home for 12 near Whitby GO and the 401. Check dates and book online.",
+      "Private suites and full-home stays in Whitby, Ontario. Studio, 2 bedroom suite, 3 bedroom home, and 6 bedroom home for 12 near Whitby GO and Thermëa Spa. Book online.",
   },
   "/property-management": {
     path: "/property-management",
@@ -62,7 +62,7 @@ export const pageMeta: Record<string, PageMeta> = {
     path: "/short-term-stays",
     title: `Short Term Stays in Whitby | ${brand}`,
     description:
-      "Private short term stays in downtown Whitby. Studio, 2 bedroom suite, 3 bedroom main floor, or whole home for 12 near Whitby GO and the 401. Check dates and book online.",
+      "Private suites and full-home stays in Whitby, Ontario. Studio, 2 bedroom suite, 3 bedroom home, and 6 bedroom home for 12 near Whitby GO and Thermëa Spa. Book online.",
   },
   "/get-a-quote": {
     path: "/get-a-quote",

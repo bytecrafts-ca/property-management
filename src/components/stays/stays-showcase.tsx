@@ -65,8 +65,8 @@ export async function StaysShowcase({ includeHashRedirect = false }: { includeHa
             <p className="text-label text-muted mb-2">Whitby, Ontario</p>
             <h1 className="text-display-md">Stays in Whitby</h1>
             <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
-              Private suites and a full home near Whitby GO, Thermëa Spa, and Highway 401. Pick your space, check
-              dates, and book online.
+              Private suites and full-home stays in Whitby, minutes from Whitby GO, Thermëa Spa, and Highway 401.
+              Check live availability and book online.
             </p>
           </div>
           <a

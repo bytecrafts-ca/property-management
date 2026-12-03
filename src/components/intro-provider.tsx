@@ -4,7 +4,6 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -15,6 +14,8 @@ import { IntroSequence } from "@/components/home/intro-sequence";
 import { isBarePath } from "@/lib/bare-paths";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const INTRO_SESSION_KEY = "ninth-star-intro-seen";
 
 type IntroContextValue = {
   introDone: boolean;
@@ -28,13 +29,21 @@ export function useIntroReady() {
 
 export function IntroProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [introDone, setIntroDone] = useState(false);
-
-  useEffect(() => {
-    setIntroDone(false);
-  }, [pathname]);
+  const [introDone, setIntroDone] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
 
   const handleComplete = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
+    } catch {
+      // ignore storage errors in private browsing
+    }
     setIntroDone(true);
     window.dispatchEvent(new CustomEvent("nav-theme-sync"));
     requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -46,7 +55,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
 
   return (
     <IntroContext.Provider value={{ introDone }}>
-      {!introDone && <IntroSequence key={pathname} onComplete={handleComplete} />}
+      {!introDone && <IntroSequence onComplete={handleComplete} />}
       {children}
     </IntroContext.Provider>
   );

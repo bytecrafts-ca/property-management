@@ -30,7 +30,7 @@ const comingSoonSlots = [
   },
 ];
 
-export function StaysGrid() {
+export function StaysGrid({ pricesByProperty }: { pricesByProperty: Record<string, number | null> }) {
   const [filter, setFilter] = useState<FilterId>("all");
 
   const visibleStays = shortTermStays.filter((stay) => {
@@ -67,6 +67,7 @@ export function StaysGrid() {
       <ul className="grid gap-8 md:grid-cols-2">
         {visibleStays.map((stay) => {
           const copy = stayCopy[stay.slug];
+          const price = pricesByProperty[stay.propertyId];
           return (
             <li key={stay.slug}>
               <Link
@@ -91,7 +92,14 @@ export function StaysGrid() {
                   <p className="text-label text-muted">{stay.details}</p>
                   <h2 className="mt-2 font-display text-3xl leading-tight text-ink">{stay.name}</h2>
                   <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{stay.intro}</p>
-                  <div className="mt-auto pt-6">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
+                    {typeof price === "number" ? (
+                      <p className="text-base text-muted">
+                        <span className="font-semibold text-ink">From ${price}</span> / night
+                      </p>
+                    ) : (
+                      <span />
+                    )}
                     <span className="inline-flex w-full items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-medium text-surface transition-colors group-hover:bg-ink/85 sm:w-auto">
                       Check dates &amp; book
                     </span>

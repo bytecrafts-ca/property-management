@@ -66,39 +66,39 @@ export function IntroSequence({ onComplete }: { onComplete: () => void }) {
       });
 
       tl.set(overlayRef.current, { clipPath: "inset(0% 0 0% 0)" })
-        .set(bgRef.current, { scale: 1.28, filter: "brightness(0.5) blur(8px)" })
+        .set(bgRef.current, { scale: 1.18, filter: "brightness(0.55) blur(6px)" })
         .set(progressRef.current, { scaleX: 0 })
         .set(lineRef.current, { scaleX: 0, opacity: 0 })
 
-        .to(bgRef.current, { scale: 1.06, filter: "brightness(1) blur(0px)", duration: 2.4, ease: "power2.inOut" }, 0)
-        .to(lineRef.current, { scaleX: 1, opacity: 1, duration: 0.65, ease: "power2.out" }, 0.2)
-        .to(progressRef.current, { scaleX: 1, duration: 1.9, ease: "power2.inOut" }, 0.4)
+        .to(bgRef.current, { scale: 1.04, filter: "brightness(1) blur(0px)", duration: 1.2, ease: "power2.inOut" }, 0)
+        .to(lineRef.current, { scaleX: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.1)
+        .to(progressRef.current, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 0.2)
         .to(
           counter,
           {
             val: 100,
-            duration: 1.9,
+            duration: 1.0,
             ease: "power2.inOut",
             onUpdate: () => {
               if (counterRef.current) counterRef.current.textContent = String(Math.round(counter.val));
             },
           },
-          0.4
+          0.2
         )
         .fromTo(
           nameRef.current,
-          { y: 56, opacity: 0, clipPath: "inset(100% 0 0 0)" },
-          { y: 0, opacity: 1, clipPath: "inset(0% 0 0 0)", duration: 1.05, ease: "power4.out" },
-          0.55
+          { y: 40, opacity: 0, clipPath: "inset(100% 0 0 0)" },
+          { y: 0, opacity: 1, clipPath: "inset(0% 0 0 0)", duration: 0.65, ease: "power4.out" },
+          0.25
         )
         .fromTo(
           taglineRef.current,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 0.8, duration: 0.7, ease: "power3.out" },
-          0.95
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 0.85, duration: 0.45, ease: "power3.out" },
+          0.5
         )
-        .to(contentRef.current, { opacity: 0, y: -20, duration: 0.4, ease: "power2.in" }, 2.3)
-        .to(overlayRef.current, { clipPath: "inset(0% 0 100% 0)", duration: 1.15, ease: "power4.inOut" }, 2.35);
+        .to(contentRef.current, { opacity: 0, y: -16, duration: 0.28, ease: "power2.in" }, 1.2)
+        .to(overlayRef.current, { clipPath: "inset(0% 0 100% 0)", duration: 0.65, ease: "power4.inOut" }, 1.25);
 
       timelineRef.current = tl;
     };

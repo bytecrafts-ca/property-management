@@ -16,7 +16,7 @@ import {
   stayRules,
   type ShortTermStay,
 } from "@/lib/stays";
-import { getStayPhotos } from "@/lib/stays-photos";
+import { getStayPhotos, getStayStartingPrice } from "@/lib/stays-photos";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -40,7 +40,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-function vacationRentalSchema(stay: ShortTermStay, copy: (typeof stayCopy)[string], image?: string) {
+function vacationRentalSchema(
+  stay: ShortTermStay,
+  copy: (typeof stayCopy)[string],
+  image?: string,
+  startingPrice?: number | null
+) {
   return {
     "@context": "https://schema.org",
     "@type": "VacationRental",
@@ -60,6 +65,7 @@ function vacationRentalSchema(stay: ShortTermStay, copy: (typeof stayCopy)[strin
     petsAllowed: false,
     checkinTime: "16:00",
     checkoutTime: "11:00",
+    ...(typeof startingPrice === "number" ? { priceRange: `From $${startingPrice} CAD/night` } : {}),
     provider: { "@type": "RealEstateAgent", name: siteConfig.name },
   };
 }
@@ -70,7 +76,10 @@ export default async function ShortTermStayPage({ params }: Props) {
   const copy = stayCopy[slug];
   if (!stay || !copy) notFound();
 
-  const photos = await getStayPhotos(stay.propertyId);
+  const [photos, startingPrice] = await Promise.all([
+    getStayPhotos(stay.propertyId),
+    getStayStartingPrice(stay.propertyId),
+  ]);
   const others = shortTermStays.filter((other) => other.slug !== stay.slug);
 
   return (
@@ -78,10 +87,10 @@ export default async function ShortTermStayPage({ params }: Props) {
       <JsonLd
         data={[
           breadcrumbSchema([
-            { name: "Short term stays", path: "/short-term-stays" },
+            { name: "Stays", path: "/" },
             { name: stay.tabLabel, path: `/short-term-stays/${stay.slug}` },
           ]),
-          vacationRentalSchema(stay, copy, photos[0]?.large),
+          vacationRentalSchema(stay, copy, photos[0]?.large, startingPrice),
         ]}
       />
 
@@ -89,8 +98,8 @@ export default async function ShortTermStayPage({ params }: Props) {
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
-              <Link href="/short-term-stays" className="link-underline hover:text-ink">
-                Short term stays
+              <Link href="/" className="link-underline hover:text-ink">
+                Stays
               </Link>
             </li>
             <li aria-hidden>/</li>
@@ -100,9 +109,26 @@ export default async function ShortTermStayPage({ params }: Props) {
           </ol>
         </nav>
 
-        <p className="pill-label mb-4 inline-block">Short term stays · Whitby</p>
-        <h1 className="text-display-md mb-5 max-w-3xl">{copy.h1}</h1>
-        <p className="prose-dek mb-8 max-w-2xl text-muted">{stay.intro}</p>
+        <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p className="pill-label mb-4 inline-block">Whitby, Ontario</p>
+            <h1 className="text-display-md mb-4 max-w-3xl">{copy.h1}</h1>
+            <p className="prose-dek max-w-2xl text-muted">{stay.intro}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-4">
+            {typeof startingPrice === "number" && (
+              <p className="text-base text-muted">
+                <span className="text-xl font-semibold text-ink">From ${startingPrice}</span> / night
+              </p>
+            )}
+            <a
+              href="#book"
+              className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-surface transition-colors hover:bg-ink/90"
+            >
+              Check dates
+            </a>
+          </div>
+        </div>
 
         <ul className="mb-10 flex flex-wrap gap-2" aria-label="Quick facts">
           {stay.facts.map((fact) => (
@@ -118,7 +144,7 @@ export default async function ShortTermStayPage({ params }: Props) {
           <section
             id="book"
             aria-labelledby="book-heading"
-            className="rounded-[1.25rem] border border-line bg-surface p-4 sm:p-6 lg:col-start-2 lg:row-start-1 lg:self-start"
+            className="scroll-mt-24 rounded-[1.25rem] border border-line bg-surface p-4 sm:p-6 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:self-start"
           >
             <h2 id="book-heading" className="font-display text-2xl sm:text-3xl">
               Choose your dates
